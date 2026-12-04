@@ -153,6 +153,11 @@ class YouTubeContentService implements ContentService {
     }
 
     @Override
+    public Observable<MediaGroup> getRssShortsObserve(String... channelIds) {
+        return RxHelper.fromCallable(() -> channelIds == null ? null : RssService.getShortsFeed(channelIds));
+    }
+
+    @Override
     public MediaGroup getSubscribedChannels() {
         checkSigned();
 
